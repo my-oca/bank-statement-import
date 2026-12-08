@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="online_bank_statement_provider_form">
+        <field name="name">online.bank.statement.provider.form</field>
+        <field name="model">online.bank.statement.provider</field>
+        <field
+            name="inherit_id"
+            ref="account_statement_import_online.online_bank_statement_provider_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='main']" position="inside">
+                <group
+                    name="tochka"
+                    string="tochka config"
+                    invisible="service != 'tochka'"
+                >
+                    <group>
+                    <field
+                            name="api_base"
+                            string="API base"
+                            default=" https://enter.tochka.com"
+                            groups="base.group_no_one"
+                        />
+                        <field
+                            name="username"
+                            string="Client ID"
+                            password="True"
+                            required="service == 'tochka'"
+                        />
+                        <field
+                            name="password"
+                            string="Client Secret"
+                            password="True"
+                            required="service == 'tochka'"
+                        />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
